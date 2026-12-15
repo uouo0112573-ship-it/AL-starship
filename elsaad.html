@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيد ميلاد سعيد — الحج طارق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #fff9f0;
+      --bg-mid: #f2f9ff;
+      --bg-bottom: #fff4fa;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --ink: #1e293b;
+      --muted: #5b6b82;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --rose: #e11d48;
+      --sky: #0284c7;
+      --mint: #059669;
+      --wa: #16a34a;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.09);
+      --border: rgba(217, 119, 6, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(254, 215, 170, 0.55), transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(186, 230, 253, 0.6), transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(251, 207, 232, 0.5), transparent 48%),
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* طبقات التلج والزينة والبلالين والألعاب النارية */
+    #snow-layer,
+    #confetti-layer,
+    #fireworks-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    #fireworks-layer {
+      z-index: 12;
+    }
+
+    #confetti-layer {
+      z-index: 25;
+    }
+
+    #balloons-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 8;
+      overflow: hidden;
+    }
+
+    /* زينة المثلثات العلوية */
+    .bunting-bar {
+      position: relative;
+      z-index: 15;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px 0;
+    }
+
+    .flag {
+      width: 0;
+      height: 0;
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-top: 28px solid var(--c, #fb7185);
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.08));
+      transform-origin: top center;
+      animation: swingFlag 2.8s ease-in-out infinite;
+    }
+
+    .flag:nth-child(even) {
+      animation-delay: -1.3s;
+      animation-direction: alternate;
+    }
+
+    @keyframes swingFlag {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    /* شريط الصوت العائم */
+    .audio-dock {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    .audio-btn {
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .audio-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 16px;
+    }
+
+    .bars span {
+      width: 3px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      transition: height 0.2s;
+    }
+
+    .bars.playing span {
+      animation: eq 0.75s ease-in-out infinite;
+    }
+
+    .bars.playing span:nth-child(2) { animation-delay: 0.15s; }
+    .bars.playing span:nth-child(3) { animation-delay: 0.3s; }
+    .bars.playing span:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes eq {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+
+    /* البلالين القابلة للفرقعة */
+    .balloon {
+      position: absolute;
+      bottom: -140px;
+      width: 58px;
+      height: 72px;
+      border-radius: 50% 50% 46% 46% / 55% 55% 42% 42%;
+      pointer-events: auto;
+      cursor: pointer;
+      box-shadow:
+        inset -9px -10px 18px rgba(0, 0, 0, 0.12),
+        inset 9px 10px 16px rgba(255, 255, 255, 0.72),
+        0 10px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      animation: floatUp linear forwards;
+    }
+
+    .balloon::before {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 8px solid inherit;
+      filter: brightness(0.88);
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -44px;
+      left: 50%;
+      width: 1.5px;
+      height: 38px;
+      background: rgba(100, 116, 139, 0.45);
+      transform: translateX(-50%);
+    }
+
+    .balloon:hover {
+      transform: scale(1.08);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(-3deg);
+        opacity: 0.96;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(18px) rotate(4deg);
+      }
+      100% {
+        transform: translateY(-120vh) translateX(-14px) rotate(-3deg);
+        opacity: 0.92;
+      }
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      position: relative;
+      z-index: 16;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 70px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 26px 20px 30px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #fef3c7, #ffedd5);
+      color: #9a3412;
+      border: 1px solid #fdba74;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5.2vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.25;
+      background: linear-gradient(120deg, #b45309, #e11d48, #0284c7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted);
+      font-weight: 600;
+      max-width: 680px;
+      margin: 0 auto 22px;
+    }
+
+    /* معرض الصور */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 18px 0 24px;
+    }
+
+    .photo-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 10px;
+      border: 2px solid #fde68a;
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-5px) rotate(0.5deg);
+      box-shadow: 0 18px 34px rgba(217, 119, 6, 0.2);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      background: #f1f5f9;
+    }
+
+    .photo-caption {
+      text-align: center;
+      padding: 10px 6px 4px;
+      font-weight: 800;
+      color: #78350f;
+      font-size: 0.95rem;
+    }
+
+    /* أزرار التفاعل والواتساب */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 12px 22px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-soft {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* البطاقات التفاعلية */
+    .section-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #92400e;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* التورتة التفاعلية */
+    .cake-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 10px 0 6px;
+    }
+
+    .cake {
+      position: relative;
+      width: 230px;
+      margin: 44px auto 18px;
+    }
+
+    .candles {
+      position: absolute;
+      top: -42px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+      z-index: 4;
+    }
+
+    .candle {
+      width: 12px;
+      height: 40px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(
+        45deg,
+        #fb7185,
+        #fb7185 5px,
+        #fef08a 5px,
+        #fef08a 10px
+      );
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 50% 70%, #fff7ed, #facc15 55%, #f97316);
+      box-shadow: 0 0 14px #facc15, 0 0 24px #fb923c;
+      animation: flicker 0.25s infinite alternate;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .candle.blown .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.08) rotate(3deg); }
+    }
+
+    .cake-tier-top {
+      width: 175px;
+      height: 54px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #ffe4e6, #fecdd3);
+      border-radius: 18px 18px 8px 8px;
+      border: 2px solid #fda4af;
+      position: relative;
+    }
+
+    .cake-tier-bottom {
+      width: 225px;
+      height: 68px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #fef3c7, #fde68a);
+      border-radius: 14px 14px 20px 20px;
+      border: 2px solid #fcd34d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #92400e;
+      font-size: 1.05rem;
+    }
+
+    .plate {
+      width: 256px;
+      height: 14px;
+      margin: 4px auto 0;
+      background: linear-gradient(90deg, #e2e8f0, #ffffff, #e2e8f0);
+      border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    /* صندوق الهدايا */
+    .gift-box-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .gift-box {
+      width: 108px;
+      height: 100px;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      border-radius: 16px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 14px 26px rgba(225, 29, 72, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .gift-box:hover {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 18px;
+      transform: translateX(-50%);
+      background: #fde047;
+    }
+
+    .gift-box::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 42%;
+      height: 16px;
+      background: #fde047;
+    }
+
+    .gift-reveal {
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      border-radius: 18px;
+      padding: 14px 18px;
+      max-width: 560px;
+      font-weight: 700;
+      color: #78350f;
+      display: none;
+    }
+
+    .gift-reveal.show {
+      display: block;
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* صياغات التهنئة والواتساب */
+    .msg-box {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      line-height: 1.85;
+      font-size: 1.02rem;
+      color: #1e293b;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 7px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    /* لوحة التهاني */
+    .wish-form {
+      display: grid;
+      grid-template-columns: 1fr 2fr auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .wish-form input {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      outline: none;
+    }
+
+    .wish-form input:focus {
+      border-color: #f59e0b;
+    }
+
+    .wish-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .wish-item {
+      background: #ffffff;
+      border-right: 4px solid #f59e0b;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .wish-author {
+      font-weight: 900;
+      color: #b45309;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .wish-form {
+        grid-template-columns: 1fr;
+      }
+      .audio-dock {
+        top: auto;
+        bottom: 14px;
+        left: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- طبقات التلج والألعاب النارية والقصاصات والبلالين -->
+  <canvas id="snow-layer"></canvas>
+  <canvas id="fireworks-layer"></canvas>
+  <canvas id="confetti-layer"></canvas>
+  <div id="balloons-layer" title="اضغط على أي بالونة لفرقعتها!"></div>
+
+  <!-- مشغل الأغنية -->
+  <audio
+    id="bday-audio"
+    src="https://www.image2url.com/r2/default/audio/1797331650528-4257a4c3-6a90-44a6-b970-cc0c65f331a2.mp3"
+    preload="auto"
+    loop
+    autoplay
+  ></audio>
+
+  <div class="audio-dock">
+    <button id="toggle-audio" class="audio-btn" type="button">
+      <span id="audio-icon">🔊</span>
+      <span id="audio-label">تشغيل الأغنية</span>
+    </button>
+    <div id="eq-bars" class="bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- زينة عيد الميلاد العلوية -->
+  <div class="bunting-bar" aria-hidden="true">
+    <div class="flag" style="--c:#fb7185"></div>
+    <div class="flag" style="--c:#fbbf24"></div>
+    <div class="flag" style="--c:#38bdf8"></div>
+    <div class="flag" style="--c:#34d399"></div>
+    <div class="flag" style="--c:#c084fc"></div>
+    <div class="flag" style="--c:#fb923c"></div>
+    <div class="flag" style="--c:#fb7185"></div>
+    <div class="flag" style="--c:#fbbf24"></div>
+    <div class="flag" style="--c:#38bdf8"></div>
+    <div class="flag" style="--c:#34d399"></div>
+    <div class="flag" style="--c:#c084fc"></div>
+    <div class="flag" style="--c:#fb923c"></div>
+  </div>
+
+  <main class="container">
+    <!-- البطاقة الرئيسية والصور -->
+    <section class="hero">
+      <div class="badge">❄️🎂 احتفال خاص بعيد ميلاد الحج طارق 🎈✨</div>
+      <h1>كل سنة وحضرتك طيب يا الحج طارق</h1>
+      <p class="subtitle">
+        يوم مميز مليان بالخير والبركة والصحة وراحة البال — ربنا يبارك في عمرك ويديم عليك ضحكتك وهيبتك دايماً.
+      </p>
+
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img
+            src="https://cdn.imagetourls.com/uploads/tyImg/kCl8aLXp.png"
+            alt="صورة الحج طارق 1"
+            loading="eager"
+          />
+          <div class="photo-caption">✨ الحج طارق — منور الدنيا</div>
+        </div>
+        <div class="photo-card">
+          <img
+            src="https://cdn.imagetourls.com/uploads/tyImg/9w6QBtAp.jpg"
+            alt="صورة الحج طارق 2"
+            loading="eager"
+          />
+          <div class="photo-caption">🎉 سنة جديدة مليانة خير وبركة</div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <a id="wa-direct-link" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+          💬 ابعت التهنئة للحج طارق على واتساب
+        </a>
+        <button id="celebrate-burst-btn" class="btn btn-gold" type="button">
+          🎆 إطلاق ألعاب نارية وبلالين
+        </button>
+      </div>
+    </section>
+
+    <!-- التورتة التفاعلية -->
+    <section class="section-card">
+      <div class="section-title">🎂 تورتة عيد الميلاد (اضغط على الشموع لإطفاؤها)</div>
+      <div class="cake-zone">
+        <div class="cake">
+          <div class="candles">
+            <div class="candle" data-candle><div class="flame"></div></div>
+            <div class="candle" data-candle><div class="flame"></div></div>
+            <div class="candle" data-candle><div class="flame"></div></div>
+            <div class="candle" data-candle><div class="flame"></div></div>
+          </div>
+          <div class="cake-tier-top"></div>
+          <div class="cake-tier-bottom">الحج طارق 💛</div>
+          <div class="plate"></div>
+        </div>
+        <p id="cake-status" style="color: var(--muted); font-weight: 700; margin-bottom: 12px;">
+          الشموع مشتعلة — اضغط على كل شمعة أو اطفئهم كلهم مرة واحدة!
+        </p>
+        <div class="actions-row">
+          <button id="blow-all-btn" class="btn btn-gold" type="button">💨 إطفاء كل الشموع</button>
+          <button id="relight-btn" class="btn btn-soft" type="button">🕯️ إشعال الشموع من جديد</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- صندوق الهدايا التفاعلي -->
+    <section class="section-card">
+      <div class="section-title">🎁 صندوق مفاجأة الحج طارق</div>
+      <div class="gift-box-wrap">
+        <div id="gift-box" class="gift-box" role="button" tabindex="0" aria-label="افتح صندوق الهدية"></div>
+        <div id="gift-reveal" class="gift-reveal">
+          🌟 دعوة من القلب للحج طارق: ربنا يرزقك تمام الصحة والعافية، وطول العمر في طاعة ورضا، ويجعل أيامك القادمة كلها أفراح وسعادة وستر وبركة يا رب! 🎂🎉
+        </div>
+      </div>
+    </section>
+
+    <!-- صياغة البوست والتهنئة الجاهزة للواتساب -->
+    <section class="section-card">
+      <div class="section-title">✉️ بوست التهنئة الجاهز (01159466442)</div>
+      <div class="tabs">
+        <button class="tab-btn active" data-msg="friendly" type="button">صياغة ودودة</button>
+        <button class="tab-btn" data-msg="formal" type="button">صياغة رسمية</button>
+        <button class="tab-btn" data-msg="short" type="button">رسالة سريعة</button>
+      </div>
+      <div id="message-preview" class="msg-box"></div>
+      <div class="actions-row">
+        <button id="copy-msg-btn" class="btn btn-gold" type="button">📋 نسخ الكلام</button>
+        <a id="wa-msg-link" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+          📲 إرسال مباشرة لواتساب الحج طارق
+        </a>
+      </div>
+    </section>
+
+    <!-- لوحة التهاني والأمنيات -->
+    <section class="section-card">
+      <div class="section-title">💌 سجل تهاني وأمنيات الحبايب</div>
+      <form id="wish-form" class="wish-form">
+        <input id="wish-name" type="text" placeholder="اسمك..." required />
+        <input id="wish-text" type="text" placeholder="اكتب تهنئة أو دعوة للحج طارق..." required />
+        <button class="btn btn-gold" type="submit">إضافة التهنئة ✨</button>
+      </form>
+      <div id="wish-list" class="wish-list">
+        <div class="wish-item">
+          <div class="wish-author">🎈 تهنئة خاصة</div>
+          <div>كل سنة وحضرتك طيب يا الحج طارق، ربنا يديك الصحة وطول العمر ويجعله عام سعيد عليك دايماً.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const WA_PHONE = "201159466442";
+    const MESSAGES = {
+      friendly:
+`🎂🎉 كل سنة وحضرتك طيب يا الحج طارق 🎉🎂
+النهاردة يوم غالي علينا كلنا، ربنا يبارك في عمرك وصحتك ويديم عليك الخير والبركة وراحة البال.
+عقبال سنين طويلة كلها سعادة وفرح وستر يا رب! 🥳🎈✨`,
+      formal:
+`✨🎂 كل عام وحضرتك بألف خير وصحة وسلامة يا الحج طارق 🎂✨
+أدامك الله سنداً وبركة، وجعل عامك الجديد مليئاً بالخير والرزق والسكينة والعافية.
+كل سنة وحضرتك طيب دائماً. 🎊🌟`,
+      short:
+`🎈🎂 عيد ميلاد سعيد يا الحج طارق 🎂🎈
+كل سنة وحضرتك طيب وبخير، ربنا يرزقك الصحة وطول العمر وراحة البال. ✨🥳`
+    };
+
+    let currentMsgKey = "friendly";
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function updateWhatsAppLinks() {
+      const encoded = encodeURIComponent(MESSAGES[currentMsgKey]);
+      const url = `https://wa.me/${WA_PHONE}?text=${encoded}`;
+      document.getElementById("wa-direct-link").href = url;
+      document.getElementById("wa-msg-link").href = url;
+    }
+
+    function renderMessage() {
+      document.getElementById("message-preview").textContent = MESSAGES[currentMsgKey];
+      updateWhatsAppLinks();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMsgKey = btn.dataset.msg;
+        renderMessage();
+      });
+    });
+
+    document.getElementById("copy-msg-btn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(MESSAGES[currentMsgKey]);
+        showToast("تم نسخ التهنئة بنجاح!");
+      } catch {
+        showToast("تعذر النسخ تلقائياً، يمكنك تحديد النص ونسخه.");
+      }
+    });
+
+    renderMessage();
+
+    // تشغيل الأغنية بأعلى صوت ومحاولة التشغيل التلقائي فور الفتح أو مع أول تفاعل
+    const audio = document.getElementById("bday-audio");
+    const toggleAudioBtn = document.getElementById("toggle-audio");
+    const audioIcon = document.getElementById("audio-icon");
+    const audioLabel = document.getElementById("audio-label");
+    const eqBars = document.getElementById("eq-bars");
+
+    audio.volume = 1.0;
+
+    function syncAudioUI(isPlaying) {
+      if (isPlaying) {
+        audioIcon.textContent = "⏸️";
+        audioLabel.textContent = "إيقاف الأغنية";
+        eqBars.classList.add("playing");
+      } else {
+        audioIcon.textContent = "🔊";
+        audioLabel.textContent = "تشغيل الأغنية";
+        eqBars.classList.remove("playing");
+      }
+    }
+
+    async function tryPlayAudio() {
+      audio.volume = 1.0;
+      try {
+        await audio.play();
+        syncAudioUI(true);
+        return true;
+      } catch {
+        syncAudioUI(false);
+        return false;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      tryPlayAudio();
+    });
+
+    // محاولة فورية عند أول لمسة أو ضغطة أو تمرير إذا منع المتصفح التشغيل التلقائي
+    const unlockOnce = () => {
+      if (audio.paused) {
+        tryPlayAudio();
+      }
+      window.removeEventListener("pointerdown", unlockOnce);
+      window.removeEventListener("touchstart", unlockOnce);
+      window.removeEventListener("scroll", unlockOnce);
+    };
+    window.addEventListener("pointerdown", unlockOnce, { passive: true });
+    window.addEventListener("touchstart", unlockOnce, { passive: true });
+    window.addEventListener("scroll", unlockOnce, { passive: true });
+
+    toggleAudioBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (audio.paused) {
+        await tryPlayAudio();
+      } else {
+        audio.pause();
+        syncAudioUI(false);
+      }
+    });
+
+    audio.addEventListener("play", () => syncAudioUI(true));
+    audio.addEventListener("pause", () => syncAudioUI(false));
+
+    // التورتة والشموع
+    const candles = Array.from(document.querySelectorAll("[data-candle]"));
+    const cakeStatus = document.getElementById("cake-status");
+
+    function updateCakeStatus() {
+      const litCount = candles.filter((c) => !c.classList.contains("blown")).length;
+      if (litCount === 0) {
+        cakeStatus.textContent = "يا سلام! كل الشموع اتطفت — أمنية سعيدة للحج طارق 🎉🎂";
+        launchConfetti(90);
+        launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.35);
+      } else {
+        cakeStatus.textContent = `باقي ${litCount} شمعة مشتعلة — اضغط عليها لإطفاؤها!`;
+      }
+    }
+
+    candles.forEach((candle) => {
+      candle.addEventListener("click", () => {
+        candle.classList.toggle("blown");
+        updateCakeStatus();
+      });
+    });
+
+    document.getElementById("blow-all-btn").addEventListener("click", () => {
+      candles.forEach((c) => c.classList.add("blown"));
+      updateCakeStatus();
+    });
+
+    document.getElementById("relight-btn").addEventListener("click", () => {
+      candles.forEach((c) => c.classList.remove("blown"));
+      updateCakeStatus();
+    });
+
+    // صندوق الهدايا
+    const giftBox = document.getElementById("gift-box");
+    const giftReveal = document.getElementById("gift-reveal");
+    function openGift() {
+      giftReveal.classList.add("show");
+      launchConfetti(70);
+      showToast("تم فتح هدية الحج طارق!");
+    }
+    giftBox.addEventListener("click", openGift);
+    giftBox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") openGift();
+    });
+
+    // لوحة التهاني
+    const wishForm = document.getElementById("wish-form");
+    const wishList = document.getElementById("wish-list");
+    wishForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("wish-name");
+      const textInput = document.getElementById("wish-text");
+      const item = document.createElement("div");
+      item.className = "wish-item";
+      const authorDiv = document.createElement("div");
+      authorDiv.className = "wish-author";
+      authorDiv.textContent = `🎉 ${nameInput.value.trim()}`;
+      const bodyDiv = document.createElement("div");
+      bodyDiv.textContent = textInput.value.trim();
+      item.appendChild(authorDiv);
+      item.appendChild(bodyDiv);
+      wishList.prepend(item);
+      nameInput.value = "";
+      textInput.value = "";
+      launchConfetti(45);
+      showToast("تمت إضافة تهنئتك بنجاح!");
+    });
+
+    // البلالين القابلة للفرقعة
+    const balloonsLayer = document.getElementById("balloons-layer");
+    const balloonColors = ["#fb7185", "#fbbf24", "#38bdf8", "#34d399", "#c084fc", "#fb923c"];
+
+    function spawnBalloon() {
+      const b = document.createElement("div");
+      b.className = "balloon";
+      const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+      b.style.background = `radial-gradient(circle at 30% 25%, rgba(255,255,255,0.7), ${color} 65%)`;
+      b.style.borderBottomColor = color;
+      b.style.left = `${Math.random() * 90 + 3}%`;
+      const dur = 8 + Math.random() * 6;
+      b.style.animationDuration = `${dur}s`;
+
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        launchConfetti(22, e.clientX, e.clientY);
+        b.remove();
+        showToast("فرقعت بالونة! 🎈");
+      });
+
+      balloonsLayer.appendChild(b);
+      setTimeout(() => b.remove(), dur * 1000 + 200);
+    }
+
+    for (let i = 0; i < 7; i++) setTimeout(spawnBalloon, i * 650);
+    setInterval(spawnBalloon, 2400);
+
+    // تلج بينزل على الشاشة
+    const snowCanvas = document.getElementById("snow-layer");
+    const snowCtx = snowCanvas.getContext("2d");
+    let flakes = [];
+
+    function resizeCanvases() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      snowCanvas.width = fireworksCanvas.width = confettiCanvas.width = w;
+      snowCanvas.height = fireworksCanvas.height = confettiCanvas.height = h;
+    }
+
+    function initSnow() {
+      flakes = Array.from({ length: 75 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.8 + Math.random() * 3.6,
+        vy: 0.9 + Math.random() * 1.8,
+        vx: -0.6 + Math.random() * 1.2,
+        alpha: 0.45 + Math.random() * 0.5
+      }));
+    }
+
+    // ألعاب نارية
+    const fireworksCanvas = document.getElementById("fireworks-layer");
+    const fwCtx = fireworksCanvas.getContext("2d");
+    let sparks = [];
+
+    function launchFirework(x, y) {
+      const palette = ["#f59e0b", "#e11d48", "#0284c7", "#10b981", "#a855f7"];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      for (let i = 0; i < 36; i++) {
+        const angle = (Math.PI * 2 * i) / 36;
+        const speed = 2 + Math.random() * 4.5;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color
+        });
+      }
+    }
+
+    // قصاصات احتفالية
+    const confettiCanvas = document.getElementById("confetti-layer");
+    const cfCtx = confettiCanvas.getContext("2d");
+    let pieces = [];
+
+    function launchConfetti(count = 65, originX = null, originY = null) {
+      const colors = ["#fb7185", "#fbbf24", "#38bdf8", "#34d399", "#c084fc", "#f97316"];
+      for (let i = 0; i < count; i++) {
+        pieces.push({
+          x: originX ?? Math.random() * window.innerWidth,
+          y: originY ?? -20 - Math.random() * 60,
+          w: 6 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          vx: -3 + Math.random() * 6,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: -7 + Math.random() * 14,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    document.getElementById("celebrate-burst-btn").addEventListener("click", () => {
+      launchConfetti(90);
+      launchFirework(window.innerWidth * 0.28, window.innerHeight * 0.3);
+      launchFirework(window.innerWidth * 0.72, window.innerHeight * 0.28);
+      for (let i = 0; i < 4; i++) setTimeout(spawnBalloon, i * 180);
+    });
+
+    function loopEffects() {
+      // تلج
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.x += f.vx;
+        if (f.y > snowCanvas.height) {
+          f.y = -10;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        snowCtx.shadowColor = "rgba(125, 211, 252, 0.75)";
+        snowCtx.shadowBlur = 6;
+        snowCtx.fill();
+      }
+
+      // ألعاب نارية
+      fwCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+      sparks = sparks.filter((s) => s.life > 0.02);
+      for (const s of sparks) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.07;
+        s.life -= 0.02;
+        fwCtx.globalAlpha = Math.max(0, s.life);
+        fwCtx.beginPath();
+        fwCtx.arc(s.x, s.y, 3.2, 0, Math.PI * 2);
+        fwCtx.fillStyle = s.color;
+        fwCtx.fill();
+      }
+      fwCtx.globalAlpha = 1;
+
+      // قصاصات
+      cfCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      pieces = pieces.filter((p) => p.y < confettiCanvas.height + 30);
+      for (const p of pieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        cfCtx.save();
+        cfCtx.translate(p.x, p.y);
+        cfCtx.rotate((p.rot * Math.PI) / 180);
+        cfCtx.fillStyle = p.color;
+        cfCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cfCtx.restore();
+      }
+
+      requestAnimationFrame(loopEffects);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvases();
+      initSnow();
+    });
+
+    resizeCanvases();
+    initSnow();
+    loopEffects();
+    setTimeout(() => launchConfetti(55), 350);
+  </script>
+</body>
+</html>
